@@ -1,0 +1,66 @@
+{
+  "Phishing Challenge": [
+    [
+      "An unexpected email says you won £2,000 and asks for your card details.",
+      [
+        "Likely legitimate",
+        "Suspicious"
+      ],
+      1,
+      "An unexpected prize combined with a request for card details is a warning sign."
+    ],
+    [
+      "Your colleague replies in an ongoing thread to confirm a meeting time you had already discussed. The message contains no links or attachments.",
+      [
+        "Likely legitimate",
+        "Suspicious"
+      ],
+      0,
+      "The reply matches an expected conversation and makes no unusual request."
+    ]
+  ],
+  "Spot the Warning Signs": [
+    [
+      "An email with a company logo asks you to send your one-time sign-in code. Which detail matters most?",
+      [
+        "The company logo",
+        "The request for the sign-in code",
+        "The greeting"
+      ],
+      1,
+      "A logo can be copied. A request to share a one-time code is a warning sign."
+    ],
+    [
+      "An unexpected invoice tells you to open an attachment immediately. Which detail deserves the most attention?",
+      [
+        "The word 'invoice'",
+        "The email signature",
+        "The unexpected attachment and urgency"
+      ],
+      2,
+      "An unexpected attachment paired with pressure to act gives you a reason to verify the request."
+    ]
+  ],
+  "What Would You Do?": [
+    [
+      "A message claiming to be from your bank asks you to sign in through a link.",
+      [
+        "Use the link",
+        "Open the bank app you normally use",
+        "Reply with your password"
+      ],
+      1,
+      "Opening your bank's app directly lets you check for alerts through a channel you already use."
+    ],
+    [
+      "An email claiming to be from IT asks you to send your password to keep your account active.",
+      [
+        "Contact IT through your usual helpdesk",
+        "Send your password",
+        "Forward it to everyone"
+      ],
+      0,
+      "Use your usual helpdesk to verify and report the message. Keep your password private."
+    ]
+  ]
+}
