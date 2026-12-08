@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phishing Email Analyser</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% if page == "detection" %}<script defer src="{{ url_for('static', filename='app.js') }}"></script>{% endif %}
+  {% if page == "awareness" %}<script defer src="{{ url_for('static', filename='quiz.js') }}"></script>{% endif %}
+</head>
+<body>
+  <header class="top"><a class="brand" href="{{ url_for('home') }}"><span class="mark" aria-hidden="true">✉</span> Phishing Email Analyser</a>
+    <nav aria-label="Main navigation"><a href="{{ url_for('detection') }}">Detection</a><a href="{{ url_for('awareness') }}">Awareness</a></nav>
+  </header>
+  <main>
+    {% if page != "home" %}<div><a class="button" href="{{ url_for('home') }}">← Back to Home</a></div>{% endif %}
+    {% if page == "home" %}
+    <section id="home" class="hero panel">
+      <div>
+        <h1>Check an email you’re unsure about.</h1>
+        <p>Analyse pasted text for signs of phishing, or practise spotting suspicious messages with short challenges.</p>
+        <a class="button primary" href="{{ url_for('detection') }}">Start email detection</a>
+      </div>
+      <div class="home-links">
+        <a href="{{ url_for('examples') }}">Example Emails <span aria-hidden="true">→</span></a>
+        <a href="{{ url_for('tips') }}">Phishing Tips <span aria-hidden="true">→</span></a>
+        <a href="{{ url_for('awareness') }}">Phishing Awareness <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page == "detection" %}
+    <section id="analyse" class="panel">
+      <h2>Email Detection</h2>
+      <p id="input-help">Paste the email text. Remove passwords, account numbers, and other personal details before submitting it to the server.</p>
+      <form id="analyser">
+        <label for="email">Email text</label>
+        <textarea id="email" maxlength="20000" rows="7" aria-describedby="input-help" required placeholder="Paste the subject and message here">{{ example }}</textarea>
+        <div class="actions"><button class="primary" type="submit">Analyse email</button><button type="button" id="clear">Clear</button><button type="button" id="text-size" aria-pressed="false">Larger email text</button></div>
+      </form>
+      <div id="result" class="notice" role="status" hidden></div>
+      <p class="small">The prediction is based on the text you provide. The tool cannot verify senders or inspect attachments.</p>
+    </section>
+    {% endif %}
+
+    {% if page == "examples" %}
+    <section id="examples" class="panel">
+      <h2>Example Emails</h2>
+      <div class="pair">
+        <article><h3>Routine email</h3><p>{{ examples.routine }}</p><a class="button" href="{{ url_for('detection', example='routine') }}">Use routine example</a></article>
+        <article><h3>Suspicious email</h3><p>{{ examples.suspicious }}</p><a class="button" href="{{ url_for('detection', example='suspicious') }}">Use suspicious example</a></article>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if page == "tips" %}
+    <section id="tips" class="panel">
+      <h2>Phishing Tips</h2>
+      <details><summary>Learn about phishing</summary><p>Phishing messages impersonate people or organisations to persuade you to act. Look out for unusual requests, urgent language, and requests for passwords or one-time codes.</p></details>
+      <details><summary>Verify an unexpected request</summary><p>Check the full sender address. If you are unsure, use a phone number, app, or contact you already trust.</p></details>
+    </section>
+    {% endif %}
+
+    {% if page == "awareness" %}
+    <section id="awareness" class="panel">
+      <h2>Phishing Awareness</h2>
+      <p>Choose a challenge and get feedback after each answer.</p>
+      <div id="modes" class="actions">
+        {% for mode in questions %}<button type="button" data-mode="{{ mode }}">{{ mode }}</button>{% endfor %}
+      </div>
+      <div id="quiz" class="notice" hidden>
+        <h3 id="quiz-title" tabindex="-1"></h3>
+        <p id="question"></p>
+        <div id="choices" class="actions"></div>
+        <p id="feedback" role="status"></p>
+        <button type="button" id="next" hidden>Next question</button>
+      </div>
+      <h3>My Progress</h3>
+      <p class="small">Best scores are kept in this browser.</p>
+      <ul id="scores"></ul>
+    </section>
+    {% endif %}
+  </main>
+  {% if page == "awareness" %}<script id="question-bank" type="application/json">{{ questions | tojson }}</script>{% endif %}
+</body>
+</html>
